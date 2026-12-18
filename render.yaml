@@ -14,7 +14,7 @@ services:
       - key: MASARI_DB
         value: ./data/masari.db
       - key: MASARI_CORS_ORIGINS
-        value: http://localhost:3000,https://masari-web.vercel.app
+        value: http://localhost:3000,https://masari-web-two.vercel.app
       - key: LLM_BASE_URL
         value: https://api.openai.com/v1
       - key: LLM_MODEL
