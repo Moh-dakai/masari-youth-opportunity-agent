@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #101a36;
+  --ink-soft: #4a5677;
+  --paper: #f7f3ea;
+  --cream: #fffdf8;
+  --line: #e8e0cf;
+  --accent: #d9573b;
+  --accent-soft: #fbe7e0;
+  --gold: #b88424;
+  --gold-soft: #f7ecd4;
+  --teal: #0f766e;
+  --teal-soft: #dff3ef;
+  --navy: #0d1a3e;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-navy: var(--navy);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-arabic: var(--font-arabic);
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(217, 87, 59, 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(15, 118, 110, 0.06), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+::selection {
+  background: #f3c9ba;
+  color: #101a36;
+}
+
+.card {
+  @apply rounded-2xl border border-line bg-cream;
+  box-shadow: 0 1px 0 rgba(16, 26, 54, 0.03), 0 18px 40px -32px rgba(16, 26, 54, 0.35);
+}
+
+.card-flat {
+  @apply rounded-xl border border-line bg-cream;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-cream transition hover:bg-[#1d2c59] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#c24a30] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-cream px-4 py-2 text-sm font-semibold text-ink transition hover:bg-[#f3eee2] disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-line bg-cream px-2.5 py-1 text-[11px] font-medium text-ink-soft;
+}
+
+.chip-accent {
+  @apply inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent;
+}
+
+.chip-teal {
+  @apply inline-flex items-center gap-1 rounded-full bg-teal-soft px-2.5 py-1 text-[11px] font-semibold text-teal;
+}
+
+.chip-gold {
+  @apply inline-flex items-center gap-1 rounded-full bg-gold-soft px-2.5 py-1 text-[11px] font-semibold text-[#7a5814];
+}
+
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-soft;
+}
+
+.display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.arabic {
+  font-family: var(--font-arabic), "Segoe UI", Tahoma, sans-serif;
+}
+
+.input {
+  @apply w-full rounded-xl border border-line bg-cream px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-soft/50 focus:border-ink/40 focus:ring-2 focus:ring-ink/10;
+}
+
+.label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-soft;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #d8cfbb;
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.pulse-dot {
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.grid-lines {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 26px 26px;
+}

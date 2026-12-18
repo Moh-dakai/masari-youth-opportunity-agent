@@ -1,0 +1,33 @@
+# Python / uv
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+
+# local demo data (seeded SQLite database)
+agent/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# environment files (keep examples, never real secrets)
+.env
+.env.*
+!.env.example
+
+# Node / Next.js
+node_modules/
+**/node_modules/
+web/.next/
+web/out/
+web/coverage/
+*.tsbuildinfo
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.log
