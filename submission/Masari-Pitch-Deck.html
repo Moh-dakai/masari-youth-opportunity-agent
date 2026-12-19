@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Masari (مساري) — Pitch Deck</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #101a36;
+    --ink-soft: #4a5677;
+    --paper: #f7f3ea;
+    --cream: #fffdf8;
+    --line: #e2d8c5;
+    --accent: #d9573b;
+    --accent-soft: #fbe7e0;
+    --gold: #b88424;
+    --gold-soft: #f7ecd4;
+    --teal: #0f766e;
+    --teal-soft: #dff3ef;
+  }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    color: var(--ink);
+    background: #ddd6c7;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 0.55in 0.65in;
+    background:
+      radial-gradient(900px 420px at 92% -8%, rgba(217, 87, 59, 0.08), transparent 60%),
+      radial-gradient(750px 420px at -8% 12%, rgba(15, 118, 110, 0.07), transparent 55%),
+      var(--paper);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide.dark {
+    background:
+      radial-gradient(800px 400px at 90% 10%, rgba(217, 87, 59, 0.18), transparent 60%),
+      radial-gradient(700px 400px at 10% 90%, rgba(15, 118, 110, 0.18), transparent 60%),
+      var(--ink);
+    color: var(--cream);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .dark .eyebrow { color: #f4c977; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 54px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  p.lead {
+    font-size: 17px;
+    line-height: 1.48;
+    color: var(--ink-soft);
+    max-width: 920px;
+  }
+  .dark p.lead { color: rgba(255, 253, 248, 0.8); }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .dark .badge {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+    color: #fffdf8;
+  }
+  .badge.accent { background: var(--accent-soft); border-color: #f3c1b5; color: #a93b23; }
+  .badge.teal { background: var(--teal-soft); border-color: #b5e3da; color: var(--teal); }
+  .badge.gold { background: var(--gold-soft); border-color: #e9d4a0; color: #855c13; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 24px -18px rgba(16, 26, 54, 0.25);
+  }
+  .dark .card {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .card p, .card li {
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--ink-soft);
+  }
+  .dark .card p, .dark .card li { color: rgba(255, 253, 248, 0.8); }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  ul.clean li::before {
+    content: "• ";
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .stat-num {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .dark .stat-num { color: #f4c977; }
+  .stat-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+  .shot-frame {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 14px 30px -20px rgba(16, 26, 54, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .shot-frame img {
+    width: 100%;
+    height: 3.95in;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .shot-cap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    padding: 0 4px;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  .dark .footer {
+    color: rgba(255, 253, 248, 0.6);
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .mono { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide dark">
+  <div class="header-row">
+    <span class="badge">Buildsoon AI Agent Hackathon · UAE AI Agents Championship</span>
+    <span class="badge">Best Youth AI Agent (Lead Under 21)</span>
+  </div>
+  <div style="margin: auto 0;">
+    <div class="eyebrow">Masari · مساري</div>
+    <h1>Every UAE student deserves a<br/>clear path to their next opportunity.</h1>
+    <p class="lead" style="margin-top: 18px;">
+      An autonomous, bilingual opportunity agent that discovers verified scholarships, internships &amp; competitions,
+      builds a 6-month weekly roadmap, coaches personal essays, and runs mock interviews from the student's own story.
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 28px;">
+      <span class="badge">Live Web: https://masari-web-two.vercel.app</span>
+      <span class="badge">Live API: https://masari-agent-c42y.onrender.com</span>
+      <span class="badge">GitHub: github.com/Moh-dakai/masari-youth-opportunity-agent</span>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Youth Opportunity Agent</span>
+    <span>Slide 1 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: PROBLEM -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">01 · The Problem (Identify)</div>
+    <h2>Capable UAE youth miss opportunities from<br/>process friction — not lack of talent.</h2>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <span class="badge accent" style="margin-bottom:10px;">Fragmented Landscape</span>
+      <h3>Spread across dozens of portals</h3>
+      <p>Scholarships, internships, and competitions live across ministries, universities, foundations, and sponsors in mixed Arabic &amp; English with shifting deadlines.</p>
+    </div>
+    <div class="card">
+      <span class="badge gold" style="margin-bottom:10px;">Uneven Guidance</span>
+      <h3>Counselling doesn't scale</h3>
+      <p>High-school career counselling is uneven and mostly English-first. First-generation and Arabic-first students rarely know which programs fit their exact grades and nationality.</p>
+    </div>
+    <div class="card">
+      <span class="badge teal" style="margin-bottom:10px;">Generic AI Fails</span>
+      <h3>Hallucinations &amp; zero follow-through</h3>
+      <p>Generic chatbots invent eligibility or deadlines, ghostwrite generic essays, and never build a concrete week-by-week plan or track applications to submission.</p>
+    </div>
+  </div>
+  <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:24px; background: var(--ink); color: var(--cream);">
+    <div>
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:#f4c977; font-weight:700;">Hero Persona · Mariam, 17</div>
+      <div style="font-size:17px; font-weight:600; margin-top:4px;">Emirati Grade 12 student · 98% Maths · Aerospace focus · Needs full funding</div>
+    </div>
+    <div style="font-size:13.5px; color:rgba(255,253,248,0.8); max-width:460px;">
+      Masari turns Mariam's profile into <strong>22 verified matches</strong>, a <strong>21-task roadmap</strong>, a coached essay draft, and mock interview feedback in under 90 seconds.
+    </div>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Problem &amp; Target Users (16–22 UAE students, parents, school counsellors)</span>
+    <span>Slide 2 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 3: AGENT LOOP -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">02 · The Agent Loop (Build)</div>
+    <h2>Not a stateless chatbot — a stateful, tool-using<br/>agent with profile, memory &amp; explainable scoring.</h2>
+  </div>
+  <div class="grid-5">
+    <div class="card">
+      <div class="step-num">1</div>
+      <h3>Perceive</h3>
+      <p>Captures structured student intake: age, grade, nationality, emirate, subjects, strengths, goals &amp; personal story.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">2</div>
+      <h3>Discover</h3>
+      <p>Filters &amp; scores 26 verified opportunities across 5 explainable dimensions + hard eligibility gates (age, level, nationality).</p>
+    </div>
+    <div class="card">
+      <div class="step-num">3</div>
+      <h3>Reason &amp; Plan</h3>
+      <p>Generates a 6-month phased roadmap of concrete weekly tasks &amp; deadline reminders for top eligible targets.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">4</div>
+      <h3>Act</h3>
+      <p>Coaches essay drafts from the student's real story, runs 5-question STAR mock interviews, and tracks application stages.</p>
+    </div>
+    <div class="card">
+      <div class="step-num">5</div>
+      <h3>Memory</h3>
+      <p>Persists profiles, scored matches, roadmap check-offs, reminders &amp; application status in SQLite, invalidating stale matches on edit.</p>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Transparent 6-Dimension Fit Scoring</h3>
+      <p>Field &amp; interest fit (50%) + academic match (20%) + goal alignment (10%) + deadline urgency (10%) + selectivity fit (10%) — every card explains exact reasons and eligibility gaps.</p>
+    </div>
+    <div class="card">
+      <h3>Visible Tool-Call Trace in Ask Masari</h3>
+      <p>Natural-language intents (<span class="mono">discover</span>, <span class="mono">roadmap</span>, <span class="mono">essay</span>, <span class="mono">interview</span>, <span class="mono">tracker</span>) execute typed backend tools and stay synced with every dashboard tab.</p>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Agentic Architecture</span>
+    <span>Slide 3 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 4: LIVE DEMO SCREENSHOTS 1 -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">03 · Live Prototype Walkthrough (1/2)</div>
+    <h2>Live Overview &amp; Tool-Using Agent Chat</h2>
+  </div>
+  <div class="grid-2">
+    <div class="shot-frame">
+      <img src="screenshots/01-overview.png" alt="Masari Overview" />
+      <div class="shot-cap">
+        <span>1. Overview — Mariam's readiness, 22 matches &amp; weekly tasks</span>
+        <span>masari-web-two.vercel.app</span>
+      </div>
+    </div>
+    <div class="shot-frame">
+      <img src="screenshots/02-agent-chat.png" alt="Masari Agent Chat" />
+      <div class="shot-cap">
+        <span>2. Ask Masari — live "discover" tool execution &amp; trace</span>
+        <span>FastAPI + SQLite on Render</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Screenshots captured live from https://masari-web-two.vercel.app</span>
+    <span>Slide 4 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 5: LIVE DEMO SCREENSHOTS 2 -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">03 · Live Prototype Walkthrough (2/2)</div>
+    <h2>Story-Grounded Essay Coach &amp; STAR Mock Interview</h2>
+  </div>
+  <div class="grid-2">
+    <div class="shot-frame">
+      <img src="screenshots/05-essay-coach.png" alt="Masari Essay Coach" />
+      <div class="shot-cap">
+        <span>3. Essay Coach — 268-word draft grounded in Mariam's story + rubric</span>
+        <span>Coaching-only notice</span>
+      </div>
+    </div>
+    <div class="shot-frame">
+      <img src="screenshots/06-mock-interview.png" alt="Masari Mock Interview" />
+      <div class="shot-cap">
+        <span>4. Mock Interview — 5 questions evaluated with STAR rubric (29/50)</span>
+        <span>Per-question strengths &amp; tips</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Screenshots captured live from https://masari-web-two.vercel.app</span>
+    <span>Slide 5 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 6: ARCHITECTURE -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">04 · Production Architecture</div>
+    <h2>Decoupled, verifiable &amp; deployed live across Vercel and Render.</h2>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <span class="badge teal" style="margin-bottom:10px;">Frontend · Vercel</span>
+      <h3>Next.js 16 + React 19</h3>
+      <ul class="clean" style="margin-top:8px;">
+        <li>7 workspaces: Overview, Opportunities, Roadmap, Essay Coach, Mock Interview, Tracker, Ask Masari</li>
+        <li>Same-origin <span class="mono">/api/*</span> proxy via <span class="mono">MASARI_API_URL</span></li>
+        <li>Zero exposed backend secrets in browser</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge accent" style="margin-bottom:10px;">Agent API · Render</span>
+      <h3>FastAPI + Pydantic + SQLite</h3>
+      <ul class="clean" style="margin-top:8px;">
+        <li>18 typed REST endpoints (<span class="mono">/api/health</span>, <span class="mono">/discover</span>, <span class="mono">/roadmap</span>, <span class="mono">/essay</span>, <span class="mono">/interview</span>, <span class="mono">/agent/chat</span>)</li>
+        <li>Auto-seeded 26 UAE/MENA/global opportunities + Mariam demo student</li>
+        <li>Deterministic engine + optional OpenAI-compatible LLM upgrade</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge gold" style="margin-bottom:10px;">Reproducibility</span>
+      <h3>Offline-safe &amp; Eval-tested</h3>
+      <ul class="clean" style="margin-top:8px;">
+        <li>Runs reliably even without external LLM keys (<span class="mono">llm_enabled: false</span>)</li>
+        <li>Clean fallback from LLM calls to deterministic coaching &amp; scoring</li>
+        <li>Instant multi-student demo switching via "Try a sample profile" (Yousef, 16)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:20px;">
+    <div><strong>Flow:</strong> Browser → Vercel (<span class="mono">masari-web-two.vercel.app</span>) → Next.js Rewrite → Render (<span class="mono">masari-agent-c42y.onrender.com</span>) → SQLite + Typed Tools</div>
+    <span class="badge teal">Live &amp; Verified 200 OK</span>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Production Deployment Architecture</span>
+    <span>Slide 6 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 7: GUARDRAILS -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">05 · Guardrails &amp; Youth Ethics</div>
+    <h2>Built for minors: verified sources, academic<br/>integrity, and zero hallucinated eligibility.</h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <span class="badge teal" style="margin-bottom:10px;">1. Verified Sources Only</span>
+      <h3>No invented scholarships or dates</h3>
+      <p>Masari only scores opportunities from its verified index, displaying official <span class="mono">source_url</span> links and "Seed — verify on source" reminders on every card. Hard eligibility gates reject mismatched age, education level, or passed deadlines.</p>
+    </div>
+    <div class="card">
+      <span class="badge accent" style="margin-bottom:10px;">2. Coaching, Not Ghostwriting</span>
+      <h3>Student owns every application</h3>
+      <p>Essay Coach builds structured v1 drafts exclusively from the student's own stated experiences and subjects, paired with a rubric (word count, structure, evidence, specificity, originality) and an explicit in-app integrity notice.</p>
+    </div>
+    <div class="card">
+      <span class="badge gold" style="margin-bottom:10px;">3. Minors' Data Protection</span>
+      <h3>Consent &amp; data minimisation</h3>
+      <p>Stores only educational profile attributes needed for matching (no government IDs, no payment info), supports easy profile update/invalidation, and isolates student data per profile ID.</p>
+    </div>
+    <div class="card">
+      <span class="badge" style="margin-bottom:10px;">4. Human Handoff</span>
+      <h3>Counsellor verification</h3>
+      <p>Whenever eligibility edges are nuanced (e.g. residency exceptions or external nominations), Masari surfaces explicit eligibility gaps and prompts verification with a school counsellor or official sponsor page.</p>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Safety &amp; Responsible AI Design</span>
+    <span>Slide 7 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 8: QA & EVALS -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">06 · Verification &amp; Offline Eval Harness</div>
+    <h2>19/19 backend tests &amp; 13/13 synthetic<br/>student profiles pass deterministically.</h2>
+  </div>
+  <div class="grid-4">
+    <div class="card">
+      <div class="stat-num">19 / 19</div>
+      <div class="stat-label">Pytest tests passing across API flows, matching edge cases &amp; evals</div>
+    </div>
+    <div class="card">
+      <div class="stat-num">13 / 13</div>
+      <div class="stat-label">Synthetic UAE/MENA student profiles passing end-to-end eval harness</div>
+    </div>
+    <div class="card">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Top-3 relevance (34/34) with 83.2 mean fit score &amp; 84 eligible matches</div>
+    </div>
+    <div class="card">
+      <div class="stat-num">236</div>
+      <div class="stat-label">Actionable roadmap tasks generated across eval profiles (0 ineligible leaks)</div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Hard Edge-Case Coverage</h3>
+      <ul class="clean">
+        <li>Age 31 deliberately ineligible profile → <strong>0 eligible matches</strong> (never leaks).</li>
+        <li>Updating a profile via <span class="mono">PUT /api/students/{id}</span> invalidates stale matches &amp; roadmaps.</li>
+        <li>Duplicate application tracking preserves advanced statuses instead of resetting progress.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Live Production Browser E2E</h3>
+      <ul class="clean">
+        <li>Verified live on <span class="mono">masari-web-two.vercel.app</span> + <span class="mono">masari-agent-c42y.onrender.com</span>.</li>
+        <li>All 7 tabs + New Student Profile (Yousef) tested end-to-end with 200 OK responses.</li>
+        <li>Next.js production build &amp; TypeScript check pass with zero errors.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Reproducible QA &amp; Eval Metrics</span>
+    <span>Slide 8 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 9: BUSINESS MODEL -->
+<section class="slide">
+  <div>
+    <div class="eyebrow">07 · Business Model &amp; Go-To-Market</div>
+    <h2>Free for students — funded by schools,<br/>counsellors, and verified opportunity sponsors.</h2>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <span class="badge teal" style="margin-bottom:10px;">B2C · Always Free</span>
+      <h3>Students &amp; Parents</h3>
+      <p>Zero paywall on discovery, roadmaps, essay coaching, and mock interviews so first-generation and financial-aid students never get priced out.</p>
+    </div>
+    <div class="card">
+      <span class="badge accent" style="margin-bottom:10px;">B2B SaaS · Core Revenue</span>
+      <h3>High Schools &amp; Counsellors</h3>
+      <p>Annual per-student seat license giving career offices cohort readiness dashboards, deadline tracking, and verified Arabic/English guidance.</p>
+    </div>
+    <div class="card">
+      <span class="badge gold" style="margin-bottom:10px;">Ecosystem · Sponsors</span>
+      <h3>Universities &amp; Foundations</h3>
+      <p>Verified program listings and anonymised eligibility demand insights so UAE scholarship &amp; internship programs reach qualified youth.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Pilot Validation &amp; KPIs</h3>
+    <p style="margin-top:4px;">Track applications started, deadlines met on time, offers received, and counsellor hours saved per cohort — starting with UAE secondary schools before expanding across MENA.</p>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Sustainable Impact &amp; Revenue Model</span>
+    <span>Slide 9 / 10</span>
+  </div>
+</section>
+
+<!-- SLIDE 10: ROADMAP & LINKS -->
+<section class="slide dark">
+  <div>
+    <div class="eyebrow">08 · Roadmap &amp; Submission Links</div>
+    <h2>From live MVP to 500 UAE students in 6 months.</h2>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <div class="eyebrow">Phase 1 · Months 1–2</div>
+      <h3>School Pilot &amp; Live Crawler</h3>
+      <p>Onboard 2–5 UAE partner schools, add automated scheduled crawling &amp; freshness verification on official ministry/university pages, and enable bilingual Arabic UI.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Phase 2 · Months 3–4</div>
+      <h3>WhatsApp / Telegram Nudges</h3>
+      <p>Connect deadline reminders to WhatsApp &amp; Telegram, launch counsellor read-only cohort dashboards, and add voice STT/TTS mock interviews.</p>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Phase 3 · Months 5–6</div>
+      <h3>MENA Expansion</h3>
+      <p>Expand verified index across GCC scholarships &amp; competitions, publish school validation metrics, and scale to 500+ active students.</p>
+    </div>
+  </div>
+  <div class="card" style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+    <div>
+      <div style="font-size:12px; color:#f4c977; font-weight:700; text-transform:uppercase;">Live Prototype</div>
+      <div class="mono" style="margin-top:4px;">https://masari-web-two.vercel.app</div>
+    </div>
+    <div>
+      <div style="font-size:12px; color:#f4c977; font-weight:700; text-transform:uppercase;">Public GitHub Repository</div>
+      <div class="mono" style="margin-top:4px;">https://github.com/Moh-dakai/masari-youth-opportunity-agent</div>
+    </div>
+    <div>
+      <div style="font-size:12px; color:#f4c977; font-weight:700; text-transform:uppercase;">Backend API &amp; Interactive Docs</div>
+      <div class="mono" style="margin-top:4px;">https://masari-agent-c42y.onrender.com/docs</div>
+    </div>
+    <div>
+      <div style="font-size:12px; color:#f4c977; font-weight:700; text-transform:uppercase;">Category</div>
+      <div style="margin-top:4px; font-size:13.5px;">Best Youth AI Agent (Lead Applicant Under 21)</div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Masari (مساري) — Built for Buildsoon AI Agent Hackathon / UAE AI Agents Championship</span>
+    <span>Slide 10 / 10</span>
+  </div>
+</section>
+
+</body>
+</html>

@@ -4,8 +4,11 @@
 **Category:** Best Youth AI Agent (Top Youth-Led Venture) — lead applicant must be under 21 at registration
 **Deadline:** 08 Jan 2027, 00:59
 **Submission:** Working prototype + pitch deck + demo video. Finalists present a fully functional agent live.
+**Public Repo:** https://github.com/Moh-dakai/masari-youth-opportunity-agent
 **Live Web App (Vercel):** https://masari-web-two.vercel.app
 **Live Agent API (Render):** https://masari-agent-c42y.onrender.com ([Health](https://masari-agent-c42y.onrender.com/api/health) · [API Docs](https://masari-agent-c42y.onrender.com/docs))
+**Pitch Deck:** [`submission/Masari-Pitch-Deck.pdf`](submission/Masari-Pitch-Deck.pdf)
+**Demo Walkthrough & Script:** [`submission/Masari-Demo-Walkthrough.webm`](submission/Masari-Demo-Walkthrough.webm) · [`submission/demo-script.md`](submission/demo-script.md) · [`submission/README.md`](submission/README.md)
 
 ---
 
